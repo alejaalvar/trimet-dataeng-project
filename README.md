@@ -48,7 +48,21 @@ To see a full list of fields in a stop event record, go to the official [TriMet 
 
 ## Architecture
 
-TODO: add figure
+![Pipeline architecture: TriMet BusData API feeds publisher VMs, which publish to Cloud Pub/Sub topics consumed by the analysis VM (PostgreSQL) and the backup VM](images/architecture.png)
+
+Every day, the pipeline pulls two feeds from TriMet's BusData API: breadcrumbs as JSON and stop events as HTML using [BeautifulSoup](https://beautiful-soup-4.readthedocs.io/en/latest/).
+
+**Publishing.** A publisher VM on Google Cloud runs `publisher.py` and `se_publisher.py`. They check each record, parse the stop event tables out of the HTML, and publish one message per record to one of two Pub/Sub topics: `bc_topic` for breadcrumbs and `se_topic` for stop events.
+
+**Subscribing.** Each topic has two subscribers:
+
+- On the **analysis VM**, `analysis.py` and `se_analysis.py` validate and transform the data, then load it into the `breadcrumb` and `stopevent` tables in PostgreSQL.
+- On the **backup VM**, `backup.py` and `se_backup.py` save the raw messages as compressed files (`.log.gz` and `.json.gz`), so a copy of the original data is always kept.
+
+**Validation and transformation.**
+
+- _Breadcrumbs:_ coordinates, vehicle/trip IDs, and times are checked. Each bus's speed between readings is computed per trip, and records with impossible speeds (over 120 km/h), backward movement, or a vehicle change are rejected.
+- _Stop events:_ times must fall within a 30-hour service day. Seconds after midnight are converted into real timestamps on the service date, and Oregon State Plane x/y coordinates are converted into GPS latitude and longitude.
 
 ## Data Description
 
@@ -78,4 +92,24 @@ Postgres Database size: **1.608 GB**
 
 ## Visualizations
 
-TODO: add figures
+All maps were generated with [Folium](https://python-visualization.github.io/folium/) and Python.
+
+### Route 75 Trip
+
+![GPS trail and stop locations for a single Route 75 trip](images/trip_route_map.png)
+
+This map combines the breadcrumb and stop event datasets to show one trip on Route 75. The trip was chosen because it had more than 20 passenger boardings and reached speeds above 10 m/s. The bus's GPS trail is drawn as a line, and red markers show where it stopped. Vehicle movement and passenger activity appear on the same map, which shows how the two datasets complement each other.
+
+### Passenger Boarding Heatmap
+
+![Heatmap of passenger boardings across the Portland metro area](images/boarding_heatmap.png)
+
+Passenger boardings are added up at each stop, and brighter areas mean higher demand. The map shows the busiest transit corridors and how passenger demand is spread across the region. It also points to areas where TriMet might benefit from running buses more often.
+
+### Bus Speeds
+
+![Breadcrumbs colored by vehicle speed in m/s, from green (slow) to red (fast)](images/vehicle_speed_map.png)
+
+This map plots bus speeds across Portland from GPS breadcrumb data. Each point is colored by speed: green is slower, yellow is moderate, and red is faster. It shows traffic flow patterns. For example, clusters of slower speeds can point to congestion, traffic signals, or stops that are close together.
+
+Together, these visualizations show how combining and analyzing transit data can give useful insights into public transportation.
