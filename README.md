@@ -90,9 +90,13 @@ Total records stored: **26,008,121**
 
 Postgres Database size: **2.121 GB**
 
+## Analysis
+
+We ran SQL analysis queries against the loaded data, several of which join the `breadcrumb` and `stopevent` tables. They cover daily record counts, the busiest routes and stops, average speed on busy trips, trip duration by route, and peak passenger load. The queries, their results, and the notebook that ran them are in [`analysis/`](analysis/README.md).
+
 ## Visualizations
 
-All maps were generated with [Folium](https://python-visualization.github.io/folium/) and Python.
+All maps were generated with [Folium](https://python-visualization.github.io/folium/) and Python. The SQL behind each map is in [`analysis/queries/maps/`](analysis/queries/maps/).
 
 ### Route 75 Trip
 
