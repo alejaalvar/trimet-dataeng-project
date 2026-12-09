@@ -98,13 +98,31 @@ All maps were generated with [Folium](https://python-visualization.github.io/fol
 
 ![GPS trail and stop locations for a single Route 75 trip](images/trip_route_map.png)
 
-This map combines the breadcrumb and stop event datasets to show one trip on Route 75. The trip was chosen because it had more than 20 passenger boardings and reached speeds above 10 m/s. The bus's GPS trail is drawn as a line, and red markers show where it stopped. Vehicle movement and passenger activity appear on the same map, which shows how the two datasets complement each other.
+This map combines the breadcrumb and stop event datasets to show one trip on Route 75. The trip was chosen because it had more than 20 passenger boardings and reached speeds above 10 m/s. The bus's GPS trail is drawn as a blue line, and red markers show where it stopped. Vehicle movement and passenger activity appear on the same map, which shows how the two datasets complement each other.
+
+![Zoomed-in view of the trip near Pier Park in St. Johns, showing the blue GPS trail, breadcrumb points, and a stop popup with ons and offs](images/route_77_folium_map_zoomed_in.png)
+
+Zoomed in near Pier Park in St. Johns, the blue GPS trail and the individual breadcrumb points along N Lombard St are visible. Clicking a stop marker opens a popup with its stop ID and the number of passengers who got on (ons) and off (offs).
 
 ### Passenger Boarding Heatmap
 
 ![Heatmap of passenger boardings across the Portland metro area](images/boarding_heatmap.png)
 
 Passenger boardings are added up at each stop, and brighter areas mean higher demand. The map shows the busiest transit corridors and how passenger demand is spread across the region. It also points to areas where TriMet might benefit from running buses more often.
+
+![Zoomed-in boarding heatmap of downtown Portland and Beaverton](images/heat_map_folium_zoomed_in.png)
+
+Zoomed in, the two hottest spots stand out: downtown Portland and the Beaverton Transit Center area.
+
+### Busiest Stops
+
+![The 30 busiest stops, shown as circles sized by total boardings and alightings](images/busiest_stops_folium_map.png)
+
+This map shows the 30 busiest stops. Each one is drawn as a circle sized by its total passenger boardings and alightings. It highlights major transit hubs and makes it easy to compare passenger demand across different parts of Portland.
+
+![Zoomed-in view of the busiest stops in downtown Portland](images/busiest_stops_folium_map_zoomed_in.png)
+
+Zoomed in on downtown, many of the busiest stops cluster along the transit mall on SW 5th and 6th Avenues and near W Burnside St.
 
 ### Bus Speeds
 
