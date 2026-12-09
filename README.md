@@ -80,15 +80,15 @@ Publishing ~70,000 stopevents/day
 
 ### Sizes and Amounts
 
-The following amounts are as recent as 11/25/2026
+The following amounts are as recent as 12/8/2026
 
-Records stored in the breadcrumb table: 14,630,971
+Records stored in the breadcrumb table: 24,185,227
 
-Records stored in the stopevent table: 641,419
+Records stored in the stopevent table: 1,822,894
 
-Total records stored: **15,272,380**
+Total records stored: **26,008,121**
 
-Postgres Database size: **1.608 GB**
+Postgres Database size: **2.121 GB**
 
 ## Visualizations
 
